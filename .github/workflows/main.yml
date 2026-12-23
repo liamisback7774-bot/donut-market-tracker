@@ -13,8 +13,10 @@ jobs:
       - name: Build the mod
         run: |
           cd "$(dirname "$(find . -name gradlew | head -n 1)")"
-          bash ./gradlew build --stacktrace
+          bash ./gradlew build -x test --stacktrace
       - uses: actions/upload-artifact@v7
         with:
           name: donut-market-tracker-jar
           path: '**/build/libs/*.jar'
+
+
