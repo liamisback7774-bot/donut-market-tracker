@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: donutmarket
+      POSTGRES_USER: donut
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U donut -d donutmarket"]
+      interval: 3s
+      retries: 20
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://donut:${DB_PASSWORD}@db:5432/donutmarket
+      INGEST_TOKENS: ${INGEST_TOKENS:-}
+      DONUT_API_KEY: ${DONUT_API_KEY:-}
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  pgdata:

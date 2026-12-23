@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "donutmarket",
+  "version": "${version}",
+  "name": "Donut Market Tracker",
+  "description": "Completed-sale statistics for DonutSMP's Auction House. Unofficial; not affiliated with DonutSMP or Mojang.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.donutmarket.mc.DonutMarketClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,102 @@
+{
+ "now": 1800000000000,
+ "cases": [
+  {
+   "name": "weighted average, not mean of prices",
+   "range": "24h",
+   "sales": [
+    {
+     "quantity": 1,
+     "total": 1000,
+     "sold_at": 1799996400000
+    },
+    {
+     "quantity": 99,
+     "total": 9900,
+     "sold_at": 1799992800000
+    }
+   ],
+   "expect": {
+    "transactions": 2,
+    "quantity": 100,
+    "revenue": 10900,
+    "avg_unit": 109,
+    "avg_sale": 5450,
+    "median_unit": 100,
+    "low_unit": 100,
+    "high_unit": 1000,
+    "change_pct": null
+   }
+  },
+  {
+   "name": "even split median and change vs previous window",
+   "range": "1h",
+   "sales": [
+    {
+     "quantity": 2,
+     "total": 20,
+     "sold_at": 1799999940000
+    },
+    {
+     "quantity": 2,
+     "total": 40,
+     "sold_at": 1799999880000
+    },
+    {
+     "quantity": 4,
+     "total": 40,
+     "sold_at": 1799996340000
+    }
+   ],
+   "expect": {
+    "transactions": 2,
+    "quantity": 4,
+    "revenue": 60,
+    "avg_unit": 15,
+    "avg_sale": 30,
+    "median_unit": 15,
+    "low_unit": 10,
+    "high_unit": 20,
+    "change_pct": 50
+   }
+  },
+  {
+   "name": "window boundaries",
+   "range": "1h",
+   "sales": [
+    {
+     "quantity": 1,
+     "total": 5,
+     "sold_at": 1800000000000
+    },
+    {
+     "quantity": 1,
+     "total": 7,
+     "sold_at": 1799996400000
+    },
+    {
+     "quantity": 1,
+     "total": 100,
+     "sold_at": 1800000001000
+    }
+   ],
+   "expect": {
+    "transactions": 1,
+    "quantity": 1,
+    "revenue": 5,
+    "avg_unit": 5,
+    "avg_sale": 5,
+    "median_unit": 5,
+    "low_unit": 5,
+    "high_unit": 5,
+    "change_pct": -28.571428571428573
+   }
+  },
+  {
+   "name": "no sales",
+   "range": "7d",
+   "sales": [],
+   "expect": null
+  }
+ ]
+}
